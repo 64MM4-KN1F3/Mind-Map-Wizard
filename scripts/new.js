@@ -18,16 +18,16 @@ async function generateMindmap(mindmapTopic, isRegenerate = false) {
 	document.getElementById('mindmap').style.display = 'block';
 
 	try {
-			let apiKey = getStoredApiKey();
-			if (!apiKey) {
-				const apiKeyInput = document.getElementById('openrouter-api-key');
-				apiKey = apiKeyInput?.value?.trim();
-			}
+			// let apiKey = getStoredApiKey();
+			// if (!apiKey) {
+			// 	const apiKeyInput = document.getElementById('openrouter-api-key');
+			// 	apiKey = apiKeyInput?.value?.trim();
+			// }
 	
-			if (!apiKey) {
-				showApiKeyPopup();
-				return;
-			}
+			// if (!apiKey) {
+			// 	showApiKeyPopup();
+			// 	return;
+			// }
 
 		const requestPayload = {
 			model: getSelectedModel(),
@@ -73,11 +73,11 @@ Structure your response exactly like this:
 		// Always exclude reasoning for all requests
 		requestPayload.reasoning = { exclude: true };
 
-		const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+		const response = await fetch('http://localhost:8081/proxy/v1/chat/completions', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
-				'Authorization': `Bearer ${apiKey}`,
+				//'Authorization': `Bearer ${apiKey}`,
 				'HTTP-Referer': window.location.origin,
 				'X-Title': 'Mind Map Wizard'
 			},
@@ -1021,7 +1021,7 @@ function showApiKeyManagement() {
 
 let availableModels = [];
 let filteredModels = [];
-let selectedModel = 'google/gemini-2.5-flash-lite';
+let selectedModel = 'mlx-community/Qwen3-VL-30B-A3B-Instruct-4bit';
 let isDropdownOpen = false;
 
 const MODELS_CACHE_KEY = 'openrouter-models-cache';
@@ -1059,7 +1059,7 @@ function cacheModels(models) {
 
 async function fetchAvailableModels() {
 	try {
-		const response = await fetch('https://openrouter.ai/api/v1/models', {
+		const response = await fetch('http://localhost/proxy/v1/models', {
 			method: 'GET',
 			headers: {}
 		});
