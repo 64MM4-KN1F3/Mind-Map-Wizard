@@ -73,7 +73,7 @@ Structure your response exactly like this:
 		// Always exclude reasoning for all requests
 		requestPayload.reasoning = { exclude: true };
 
-		const response = await fetch('http://localhost:8081/proxy/v1/chat/completions', {
+		const response = await fetch('http://localhost:1234/v1/chat/completions', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
@@ -1059,7 +1059,7 @@ function cacheModels(models) {
 
 async function fetchAvailableModels() {
 	try {
-		const response = await fetch('http://localhost/proxy/v1/models', {
+		const response = await fetch('http://localhost:1234/v1/models', {
 			method: 'GET',
 			headers: {}
 		});
